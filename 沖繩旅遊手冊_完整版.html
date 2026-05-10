@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沖繩自駕手冊 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ocean: #0A5F7A;
+  --ocean2: #1A8FAD;
+  --teal: #17A99A;
+  --coral: #E05A42;
+  --gold: #D4900A;
+  --sand: #F4E6C6;
+  --cream: #FDFAF4;
+  --dark: #1C2B35;
+  --text: #2A3B47;
+  --muted: #6B8090;
+  --white: #FFFFFF;
+  --tag-eat: #FEF3C7;
+  --tag-eat-t: #92400E;
+  --tag-buy: #D1FAE5;
+  --tag-buy-t: #065F46;
+  --tag-nav: #DBEAFE;
+  --tag-nav-t: #1E40AF;
+  --tag-warn: #FEE2E2;
+  --tag-warn-t: #991B1B;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans','Noto Serif TC',sans-serif;background:var(--cream);color:var(--text);max-width:820px;margin:0 auto;overflow-x:hidden}
+
+/* ── COVER ── */
+.cover{position:relative;height:100vh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.cover-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1590736969596-1c48da00c1d3?w=1400&q=85') center/cover no-repeat}
+.cover-overlay{position:absolute;inset:0;background:linear-gradient(170deg,rgba(10,95,122,.25) 0%,rgba(10,60,80,.72) 65%,rgba(10,40,60,.92) 100%)}
+.cover-content{position:relative;z-index:2;text-align:center;color:#fff;padding:0 24px}
+.c-pre{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;letter-spacing:.55em;opacity:.8;margin-bottom:6px}
+.c-jp{font-family:'Noto Serif TC',serif;font-size:clamp(5rem,18vw,8rem);font-weight:900;line-height:1;text-shadow:0 6px 40px rgba(0,0,0,.35);letter-spacing:.06em}
+.c-date{margin-top:22px;font-size:.78rem;letter-spacing:.3em;opacity:.75;border:1px solid rgba(255,255,255,.35);display:inline-block;padding:6px 22px;border-radius:20px}
+.c-sub{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;font-size:.7rem;opacity:.6;letter-spacing:.2em;z-index:2;white-space:nowrap}
+
+/* ── DIVIDER ── */
+.stripe{height:5px;background:linear-gradient(90deg,var(--ocean),var(--teal),var(--ocean2))}
+
+/* ── FLIGHT ── */
+.flight-wrap{position:relative;padding:48px 32px;overflow:hidden}
+.flight-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1200&q=80') center/cover no-repeat}
+.flight-overlay{position:absolute;inset:0;background:rgba(255,255,255,.9)}
+.flight-inner{position:relative;z-index:2}
+.sec-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--ocean);margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.sec-title::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,var(--ocean),transparent)}
+.fc{background:#fff;border-radius:14px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 18px rgba(10,95,122,.1);border-left:4px solid var(--ocean)}
+.fc-meta{font-size:.7rem;color:var(--muted);letter-spacing:.15em;margin-bottom:10px}
+.fc-route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.fc-city{font-family:'Noto Serif TC',serif;font-size:1.4rem;font-weight:700}
+.fc-time{font-size:1rem;color:var(--muted)}
+.fc-arr{text-align:right}
+.fc-mid{text-align:center;color:var(--ocean);font-size:.75rem}
+.fc-airline{margin-top:10px;font-size:.75rem;color:var(--muted)}
+.info-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.chip{background:var(--ocean);color:#fff;border-radius:11px;padding:12px 16px}
+.chip-l{font-size:.65rem;opacity:.72;letter-spacing:.1em;margin-bottom:3px}
+.chip-v{font-weight:600;font-size:.85rem}
+
+/* ── SECTION HEADER ── */
+.day-hdr{position:relative;height:240px;overflow:hidden;display:flex;align-items:flex-end;padding:26px 32px}
+.day-hdr-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.day-hdr-ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.72) 100%)}
+.day-hdr-c{position:relative;z-index:2;color:#fff}
+.day-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;line-height:1;opacity:.28}
+.day-name{font-family:'Noto Serif TC',serif;font-size:1.4rem;font-weight:700;line-height:1.2}
+.day-date{font-size:.72rem;opacity:.75;letter-spacing:.2em;margin-top:4px}
+
+/* ── BODY ── */
+.body{padding:24px 28px 8px}
+
+/* ── TIMELINE ── */
+.tl{position:relative;margin-bottom:8px}
+.tl::before{content:'';position:absolute;left:44px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--ocean2),var(--teal))}
+.tl-row{display:grid;grid-template-columns:88px 1fr;gap:14px;margin-bottom:16px;align-items:start}
+.tl-t{text-align:right;padding-right:18px;position:relative}
+.tl-t span{font-size:.7rem;font-weight:600;color:var(--ocean);background:var(--cream);display:block;padding:2px 0}
+.tl-t::after{content:'';position:absolute;right:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--ocean);border:2px solid #fff;box-shadow:0 0 0 2px var(--ocean2)}
+.tl-card{background:#fff;border-radius:11px;padding:12px 15px;box-shadow:0 2px 10px rgba(0,0,0,.06);border:1px solid rgba(10,95,122,.08)}
+.tl-card.hi{background:linear-gradient(135deg,var(--ocean),var(--ocean2));color:#fff;border:none}
+.tl-card.hi2{background:linear-gradient(135deg,var(--coral),#E87A65);color:#fff;border:none}
+.tl-main{font-size:.88rem;font-weight:600;margin-bottom:3px}
+.tl-note{font-size:.72rem;color:var(--muted);line-height:1.5}
+.tl-card.hi .tl-note,.tl-card.hi2 .tl-note{color:rgba(255,255,255,.78)}
+
+/* ── FOOD CARDS ── */
+.food-sec{margin:20px 0}
+.food-sec-t{font-family:'Noto Serif TC',serif;font-size:.95rem;font-weight:700;color:var(--ocean);margin-bottom:12px;padding-bottom:7px;border-bottom:2px solid var(--sand)}
+.food-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.food-item{background:#fff;border-radius:11px;padding:13px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-top:3px solid var(--coral)}
+.food-item.b{border-top-color:var(--teal)}
+.food-item.n{border-top-color:var(--ocean)}
+.food-name{font-size:.82rem;font-weight:700;margin-bottom:4px}
+.food-desc{font-size:.7rem;color:var(--muted);line-height:1.5}
+.tag{font-size:.64rem;padding:2px 8px;border-radius:12px;font-weight:500;display:inline-block;margin-right:4px;margin-bottom:4px}
+.tag.e{background:var(--tag-eat);color:var(--tag-eat-t)}
+.tag.b{background:var(--tag-buy);color:var(--tag-buy-t)}
+.tag.w{background:var(--tag-warn);color:var(--tag-warn-t)}
+.tag.n{background:var(--tag-nav);color:var(--tag-nav-t)}
+
+/* ── RESTAURANT OPTIONS ── */
+.opt-box{background:#fff;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 3px 14px rgba(0,0,0,.07)}
+.opt-title{font-size:.88rem;font-weight:700;color:var(--ocean);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt-item{border:1px solid rgba(10,95,122,.15);border-radius:9px;padding:11px 12px}
+.opt-name{font-size:.8rem;font-weight:700;margin-bottom:3px}
+.opt-detail{font-size:.68rem;color:var(--muted);line-height:1.5}
+.opt-item.star{border-color:var(--gold);background:#FFFBF0}
+
+/* ── NAV TABLE ── */
+.nav-box{background:#fff;border-radius:14px;overflow:hidden;margin-bottom:16px;box-shadow:0 3px 14px rgba(0,0,0,.07)}
+.nav-hdr{background:var(--ocean);color:#fff;display:grid;grid-template-columns:2fr 1.6fr 1.4fr 1.4fr;padding:10px 14px;font-size:.7rem;font-weight:600;letter-spacing:.05em}
+.nav-row{display:grid;grid-template-columns:2fr 1.6fr 1.4fr 1.4fr;padding:10px 14px;font-size:.72rem;border-bottom:1px solid #f0f0f0;align-items:center}
+.nav-row:last-child{border-bottom:none}
+.nav-row:nth-child(odd){background:#F8FBFD}
+.nav-name{font-weight:700;color:var(--ocean)}
+.nav-code{font-family:monospace;font-size:.65rem;background:var(--sand);padding:2px 5px;border-radius:4px;display:inline-block}
+.nav-p{color:var(--muted);font-size:.68rem}
+
+/* ── INS CARDS ── */
+.ins-card{border-radius:13px;padding:16px 18px;margin-bottom:10px;color:#fff}
+.ins-c1{background:linear-gradient(135deg,var(--ocean),var(--ocean2))}
+.ins-c2{background:linear-gradient(135deg,var(--teal),#1DC8B5)}
+.ins-c3{background:linear-gradient(135deg,#5B8AB0,#7BAACE)}
+.ins-name{font-weight:700;font-size:.88rem;margin-bottom:8px}
+.ins-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.ins-tag{background:rgba(255,255,255,.2);font-size:.65rem;padding:2px 8px;border-radius:10px}
+.ins-warn{font-size:.7rem;color:rgba(255,255,0,.85)}
+
+/* ── EMERGENCY ── */
+.emg-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.emg{border-radius:10px;padding:13px;border:2px solid var(--coral);background:#FFF5F5}
+.emg.b{border-color:var(--ocean);background:#EFF8FB}
+.emg-l{font-size:.65rem;color:var(--muted);margin-bottom:3px}
+.emg-n{font-size:.8rem;font-weight:700;margin-bottom:3px}
+.emg-p{font-family:monospace;font-size:.95rem;font-weight:700;color:var(--coral)}
+.emg.b .emg-p{color:var(--ocean)}
+
+/* ── CHECKLIST ── */
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cl-item{display:flex;gap:8px;align-items:flex-start;font-size:.78rem;padding:9px 12px;background:#fff;border-radius:8px;border:1px solid #e8e8e8;line-height:1.4}
+.cl-box{width:17px;height:17px;border:2px solid var(--ocean);border-radius:4px;flex-shrink:0;margin-top:1px}
+
+/* ── PACKING ── */
+.pack-sec{margin-bottom:16px}
+.pack-cat{font-size:.82rem;font-weight:700;color:var(--coral);margin-bottom:8px;padding:6px 12px;background:var(--tag-warn);border-radius:7px;display:inline-block}
+.pack-cat.g{color:var(--teal);background:var(--tag-buy)}
+.pack-cat.b{color:var(--ocean);background:var(--tag-nav)}
+.pack-cat.y{color:var(--gold);background:#FEF9C3}
+
+/* ── LAST PAGE ── */
+.last{position:relative;height:380px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.last-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1580137189272-c9379f8864fd?w=1200&q=80') center/cover}
+.last-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,95,122,.65),rgba(10,50,70,.9))}
+.last-c{position:relative;z-index:2;color:#fff;text-align:center;padding:20px}
+.last-t{font-family:'Noto Serif TC',serif;font-size:2rem;font-weight:900;margin-bottom:8px}
+.last-s{font-size:.88rem;opacity:.8;margin-bottom:20px}
+.last-b{border:1px solid rgba(255,255,255,.4);display:inline-block;padding:11px 28px;border-radius:28px;font-size:.82rem;letter-spacing:.1em}
+
+/* ── PARCO MENU ── */
+.parco-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.parco-item{background:#fff;border-radius:10px;padding:11px 13px;border-left:3px solid var(--ocean);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.parco-name{font-size:.8rem;font-weight:700;margin-bottom:2px}
+.parco-type{font-size:.67rem;color:var(--muted)}
+
+.section-card{background:#fff;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 3px 14px rgba(0,0,0,.06)}
+.section-card-t{font-family:'Noto Serif TC',serif;font-size:1rem;font-weight:700;color:var(--ocean);margin-bottom:14px;display:flex;align-items:center;gap:7px}
+
+@media(max-width:480px){
+  .info-chips,.food-grid,.opt-grid,.emg-grid,.cl-grid,.parco-grid{grid-template-columns:1fr}
+  .nav-hdr,.nav-row{grid-template-columns:2fr 1.4fr 1fr}
+  .nav-hdr>*:last-child,.nav-row>*:last-child{display:none}
+}
+@media print{
+  .cover{height:100vh;page-break-after:always}
+  .stripe{page-break-after:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-overlay"></div>
+  <div class="cover-content">
+    <div class="c-pre">O K I N A W A</div>
+    <div class="c-jp">沖繩</div>
+    <div class="c-date">2026.06.16 — 2026.06.20</div>
+  </div>
+  <div class="c-sub">Su Rueiyuan ✦ 5 Days 4 Nights ✦ Self-Drive ✦ 2 People</div>
+</div>
+<div class="stripe"></div>
+
+<!-- FLIGHT -->
+<div class="flight-wrap">
+  <div class="flight-bg"></div>
+  <div class="flight-overlay"></div>
+  <div class="flight-inner">
+    <div class="sec-title">Flight Itinerary</div>
+    <div class="fc">
+      <div class="fc-meta">DATE 2026.06.16（二）✈ GO</div>
+      <div class="fc-route">
+        <div><div class="fc-city">Taipei</div><div class="fc-time">09:35</div></div>
+        <div class="fc-mid">✈<br>1hr 45min</div>
+        <div class="fc-arr"><div class="fc-city">Okinawa</div><div class="fc-time">12:20</div></div>
+      </div>
+      <div class="fc-airline">✦ Peach Aviation　MM922　TPE → OKA</div>
+    </div>
+    <div class="fc">
+      <div class="fc-meta">DATE 2026.06.20（六）✈ BACK</div>
+      <div class="fc-route">
+        <div><div class="fc-city">Okinawa</div><div class="fc-time">16:55</div></div>
+        <div class="fc-mid">✈<br>1hr 35min</div>
+        <div class="fc-arr"><div class="fc-city">Taipei</div><div class="fc-time">17:30</div></div>
+      </div>
+      <div class="fc-airline">✦ AirAsia　FD231　OKA → TPE</div>
+    </div>
+    <div class="info-chips">
+      <div class="chip"><div class="chip-l">🏨 HOTEL</div><div class="chip-v">Almont Hotel Naha-Kenchomae</div></div>
+      <div class="chip"><div class="chip-l">🚗 RENTAL CAR</div><div class="chip-v">Budget · Yaris JS_SP（含NOC）</div></div>
+      <div class="chip"><div class="chip-l">📅 取車</div><div class="chip-v">6/16（二）13:30</div></div>
+      <div class="chip"><div class="chip-l">📅 還車</div><div class="chip-v">6/20（六）12:30</div></div>
+    </div>
+  </div>
+</div>
+<div class="stripe"></div>
+
+<!-- DAY 1 -->
+<div class="day-hdr">
+  <div class="day-hdr-bg" style="background-image:url('https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=1200&q=80')"></div>
+  <div class="day-hdr-ov"></div>
+  <div class="day-hdr-c">
+    <div class="day-num">01</div>
+    <div class="day-name">那霸・抵達之日</div>
+    <div class="day-date">2026.06.16（二）</div>
+  </div>
+</div>
+<div class="body">
+  <div class="tl">
+    <div class="tl-row"><div class="tl-t"><span>12:20</span></div><div class="tl-card hi"><div class="tl-main">✈ 抵達那霸機場 OKA</div><div class="tl-note">MM922 落地 → Budget接駁車 → 確認NOC已含 → 導航切中文</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>13:00</span></div><div class="tl-card"><div class="tl-main">🐟 泊港魚市場午餐</div><div class="tl-note">波上宮旁，鮪魚生魚片超新鮮｜MapCode: 33 216 086｜電話: 098-868-1096</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>14:00</span></div><div class="tl-card"><div class="tl-main">🏯 波上宮參拜</div><div class="tl-note">⭐ 跨海大橋人行道回望拍懸崖神社！MapCode: 33 185 022*00｜免費停車</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>14:30</span></div><div class="tl-card"><div class="tl-main">🏨 飯店入住 Almont Hotel</div><div class="tl-note">電話: 098-869-5500｜14:00起可入住</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>15:00</span></div><div class="tl-card"><div class="tl-main">🌸 THE FLAVOR DESIGN香水體驗</div><div class="tl-note">⚠️ 需事先預約！約30分鐘｜港川外人住宅區｜電話: 098-917-1465｜MapCode: 33 309 173*41</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>16:30</span></div><div class="tl-card"><div class="tl-main">🛍️ 國際通散步</div><div class="tl-note">Calbee現炸薯條必買！MapCode: 33 157 382*41</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>17:00</span></div><div class="tl-card hi2"><div class="tl-main">🥩 炭火燒肉久茂地2號店</div><div class="tl-note">⚠️ 已訂位！17:00 2人｜只收現金！</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>19:30</span></div><div class="tl-card"><div class="tl-main">🍦 Blue Seal冰淇淋</div><div class="tl-note">推Ube口味＋Salty Milk｜霜淇淋吃salty milk！</div></div></div>
+  </div>
+
+  <div class="opt-box">
+    <div class="opt-title">🍽️ 今日餐廳選項</div>
+    <div class="opt-grid">
+      <div class="opt-item star">
+        <div class="opt-name">🥩 炭火燒肉久茂地2號店 ⭐已訂</div>
+        <div class="opt-detail">沖繩和牛燒肉｜4.7⭐｜只收現金｜那霸久茂地</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-name">🐟 泊港魚市場</div>
+        <div class="opt-detail">新鮮海鮮生魚片｜4.2⭐｜波上宮旁</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-name">🍦 Blue Seal</div>
+        <div class="opt-detail">Ube＋Salty Milk必點｜4.3⭐｜國際通附近</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-name">🥐 Calbee現炸薯條</div>
+        <div class="opt-detail">國際通必買現炸！排隊值得</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="stripe"></div>
+
+<!-- DAY 2 -->
+<div class="day-hdr">
+  <div class="day-hdr-bg" style="background-image:url('https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=1200&q=80')"></div>
+  <div class="day-hdr-ov"></div>
+  <div class="day-hdr-c">
+    <div class="day-num">02</div>
+    <div class="day-name">北部・生日快樂 🎂</div>
+    <div class="day-date">2026.06.17（三）</div>
+  </div>
+</div>
+<div class="body">
+  <div class="tl">
+    <div class="tl-row"><div class="tl-t"><span>08:00</span></div><div class="tl-card"><div class="tl-main">🍞 CAMEL Sandwich早餐</div><div class="tl-note">水族館途中必停！7:00開到14:00｜4.9⭐｜MapCode: 278-1 Urasaki Motobu｜電話: 080-6480-0553</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>08:00</span></div><div class="tl-card"><div class="tl-main">🚗 出發往許田（高速）</div><div class="tl-note">那霸IC → 許田IC｜費用約¥1,000｜省1小時｜⚠️ 許田道之驛買美麗海票！現場¥2,000最便宜</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>10:30</span></div><div class="tl-card"><div class="tl-main">🏝️ 長濱海灘（私房）</div><div class="tl-note">古宇利途中，幾乎無遊客｜MapCode: 485 632 327*44</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>11:30</span></div><div class="tl-card hi2"><div class="tl-main">🦐 午餐：古宇利蝦蝦飯</div><div class="tl-note">🎂 生日午餐！蒜奶油蝦必吃</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>13:00</span></div><div class="tl-card"><div class="tl-main">💕 古宇利島・心形礁石</div><div class="tl-note">⚠️ 大橋風大！雙手握穩方向盤減速！｜MapCode: 485 692 746*51</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>14:30</span></div><div class="tl-card"><div class="tl-main">🎫 許田道之驛買票後往美麗海</div><div class="tl-note">MapCode: 553 075 797*74｜停P6最推薦！</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>14:50</span></div><div class="tl-card"><div class="tl-main">🐬 海豚秀（免費）</div><div class="tl-note">提早10分鐘佔位！約20分鐘</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>15:30</span></div><div class="tl-card"><div class="tl-main">🐬 海豚餵食體驗（付費）</div><div class="tl-note">站甲板上親手餵食</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>16:00</span></div><div class="tl-card"><div class="tl-main">🎫 美麗海水族館入館</div><div class="tl-note">珊瑚礁、深海、花園鰻</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>16:50</span></div><div class="tl-card hi"><div class="tl-main">🐋 鯨鯊餵食秀！</div><div class="tl-note">17:00 提早卡位！垂直站立吸食超震撼</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>18:00</span></div><div class="tl-card hi2"><div class="tl-main">🥩 晚餐</div><div class="tl-note">見下方選項，吃完開車回那霸｜許田IC → 那霸IC</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>20:00</span></div><div class="tl-card"><div class="tl-main">🏨 回飯店</div><div class="tl-note">🎂 生日快樂！</div></div></div>
+  </div>
+
+  <div class="opt-box">
+    <div class="opt-title">🍽️ 今日餐廳選項</div>
+    <div class="opt-grid">
+      <div class="opt-item star">
+        <div class="opt-name">🦐 古宇利蝦蝦飯（午）⭐推薦</div>
+        <div class="opt-detail">蒜奶油蝦，古宇利島必吃經典</div>
+      </div>
+      <div class="opt-item star">
+        <div class="opt-name">🍞 CAMEL Sandwich（早）⭐4.9</div>
+        <div class="opt-detail">三明治+冰沙｜7:00-14:00｜080-6480-0553</div>
+      </div>
+      <div class="opt-item star">
+        <div class="opt-name">🥩 燒肉本部牧場（晚）⭐推薦</div>
+        <div class="opt-detail">自家牧場本部牛｜水族館10分鐘｜⚠️要預約！0980-48-3748</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-name">🦐 Kurumaebi Kitchen TAMAYA</div>
+        <div class="opt-detail">新鮮天婦羅蝦｜4.5⭐｜現場排隊｜0980-52-8080</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-name">🍜 御殿山 沖繩麵（晚）</div>
+        <div class="opt-detail">道地沖繩蕎麥麵｜回程途中順路｜098-975-5105</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-name">🍕 花人逢（晚）</div>
+        <div class="opt-detail">半山腰無敵海景Pizza｜只賣一種｜⚠️週二三公休</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="stripe"></div>
+
+<!-- DAY 3 -->
+<div class="day-hdr">
+  <div class="day-hdr-bg" style="background-image:url('https://images.unsplash.com/photo-1580137189272-c9379f8864fd?w=1200&q=80')"></div>
+  <div class="day-hdr-ov"></div>
+  <div class="day-hdr-c">
+    <div class="day-num">03</div>
+    <div class="day-name">中部・PARCO City＆美國村</div>
+    <div class="day-date">2026.06.18（四）</div>
+  </div>
+</div>
+<div class="body">
+  <div class="tl">
+    <div class="tl-row"><div class="tl-t"><span>早餐</span></div><div class="tl-card"><div class="tl-main">☕ Zhyvago Coffee</div><div class="tl-note">7:00開！拿鐵必點｜美國村旁｜MapCode: 33 526附近｜電話: 098-988-7833</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>10:00</span></div><div class="tl-card hi"><div class="tl-main">🛍️ PARCO CITY 血拼！</div><div class="tl-note">MapCode: 33 308 838*85｜免費停車3,800個！｜10:00-22:00｜電話: 098-871-0088</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>10:00</span></div><div class="tl-card"><div class="tl-main">↑ 3F：UNIQLO・無印良品</div><div class="tl-note">🛏️ MUJI客製枕頭在這！Body Fit枕頭調整填充量｜3COINS+PLUS也在3F</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span></span></div><div class="tl-card"><div class="tl-main">↑ 1F：HANDS東急手創館・3COINS・松本清</div><div class="tl-note">鞋墊在HANDS找｜松本清藥妝｜SAN-A超市掃伴手禮</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>12:30</span></div><div class="tl-card"><div class="tl-main">🍽️ 午餐：PARCO City 2F餐廳自選</div><div class="tl-note">見下方選項｜含鳥玉生雞蛋拌飯、沖繩麵、塔可飯等</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>14:00</span></div><div class="tl-card"><div class="tl-main">🌅 PARCO頂樓停車場看海景</div><div class="tl-note">西海岸無敵海景打卡必去！下午光線最美</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>15:00</span></div><div class="tl-card"><div class="tl-main">🚗 前往美國村（車程約25分）</div><div class="tl-note">MapCode: 33 525 440*74｜北谷IC下</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>15:30</span></div><div class="tl-card"><div class="tl-main">🏖️ 美國村逛街・拍照</div><div class="tl-note">Depot Island、摩天輪｜天使之翼打卡</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>17:30</span></div><div class="tl-card hi"><div class="tl-main">🌅 Sunset Beach看夕陽</div><div class="tl-note">美國村最美角度！摩天輪點燈時超夢幻</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>19:00</span></div><div class="tl-card hi2"><div class="tl-main">🍔 晚餐</div><div class="tl-note">見下方選項</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>20:00</span></div><div class="tl-card"><div class="tl-main">🚗 返回那霸</div><div class="tl-note">北谷IC → 那霸IC</div></div></div>
+  </div>
+
+  <!-- PARCO MENU -->
+  <div class="section-card">
+    <div class="section-card-t">🏬 PARCO CITY 2F 餐廳全選單</div>
+    <div class="parco-grid">
+      <div class="parco-item"><div class="parco-name">🥚 鳥と卵の専門店 鳥玉</div><div class="parco-type">生雞蛋拌飯・自家養雞場直送｜098-917-2187</div></div>
+      <div class="parco-item"><div class="parco-name">🌮 タコライスcafe きじむなぁ</div><div class="parco-type">塔可飯・歐姆塔可飯｜098-943-3323</div></div>
+      <div class="parco-item"><div class="parco-name">🍜 御殿山</div><div class="parco-type">沖繩蕎麥麵・沖繩料理｜098-975-5105</div></div>
+      <div class="parco-item"><div class="parco-name">🍜 一風堂</div><div class="parco-type">豚骨拉麵｜098-988-0535</div></div>
+      <div class="parco-item"><div class="parco-name">🍔 A&W</div><div class="parco-type">Root beer可續杯！沖繩限定｜098-975-5502</div></div>
+      <div class="parco-item"><div class="parco-name">🥩 ステーキハウス88 Jr.</div><div class="parco-type">沖繩老牌牛排館｜098-894-8801</div></div>
+      <div class="parco-item"><div class="parco-name">🥞 Sucre</div><div class="parco-type">可麗餅・甜點｜098-871-0202</div></div>
+      <div class="parco-item"><div class="parco-name">🐟 博多めんたい やまや食堂</div><div class="parco-type">明太子定食・和食｜098-917-0881</div></div>
+      <div class="parco-item"><div class="parco-name">🌶️ 汁なし担担麺くにまつ</div><div class="parco-type">擔擔麵・韓式料理｜098-988-9840</div></div>
+      <div class="parco-item"><div class="parco-name">🥞 みっちゃん お好み焼</div><div class="parco-type">廣島燒・廣島總本店監修｜098-975-9668</div></div>
+      <div class="parco-item"><div class="parco-name">🍽️ 洋食YOSHIMI</div><div class="parco-type">北海道洋食・蛋包飯｜098-943-9366</div></div>
+      <div class="parco-item"><div class="parco-name">🍦 サーティワン（31）</div><div class="parco-type">冰淇淋・098-943-9231</div></div>
+    </div>
+  </div>
+
+  <div class="opt-box">
+    <div class="opt-title">🍽️ 美國村晚餐選項</div>
+    <div class="opt-grid">
+      <div class="opt-item star">
+        <div class="opt-name">🍔 Double Decker ⭐推薦</div>
+        <div class="opt-detail">漢堡排超好吃・爵士樂氛圍｜4.4⭐｜098-926-1991｜11:00-23:00</div>
+      </div>
+      <div class="opt-item star">
+        <div class="opt-name">🌮 Taco Rice Cafe Kijimuna</div>
+        <div class="opt-detail">歐姆塔可飯｜4.3⭐｜Depot Island C棟2F｜098-989-5100</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-name">🍔 A&W（PARCO內也有）</div>
+        <div class="opt-detail">Root beer可續杯！沖繩限定漢堡</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-name">☕ Zhyvago Coffee（下午茶）</div>
+        <div class="opt-detail">拿鐵必點｜7:00-22:00｜美國村旁</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="stripe"></div>
+
+<!-- DAY 4 -->
+<div class="day-hdr">
+  <div class="day-hdr-bg" style="background-image:url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1200&q=80')"></div>
+  <div class="day-hdr-ov"></div>
+  <div class="day-hdr-c">
+    <div class="day-num">04</div>
+    <div class="day-name">南部・玉泉洞＆Gangala</div>
+    <div class="day-date">2026.06.19（五）</div>
+  </div>
+</div>
+<div class="body">
+  <div class="tl">
+    <div class="tl-row"><div class="tl-t"><span>早餐</span></div><div class="tl-card"><div class="tl-main">🍳 風林火山</div><div class="tl-note">7:00開！阿古豬定食、高湯茶泡飯｜500¥生蛋拌飯套餐｜波上宮旁</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>09:00</span></div><div class="tl-card"><div class="tl-main">🚗 出發往玉泉洞</div><div class="tl-note">那霸IC → 南風原南IC｜費用約¥300</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>09:30</span></div><div class="tl-card hi"><div class="tl-main">🦇 玉泉洞鐘乳石洞</div><div class="tl-note">室內超涼！含琉球王国城下町文化體驗｜不用預約現場買票｜MapCode: 232 495 248*56｜電話: 098-949-7421</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>11:00</span></div><div class="tl-card hi"><div class="tl-main">🌿 Gangala之谷導覽</div><div class="tl-note">⚠️ 必須預約！約1.5小時｜洞窟咖啡廳Cave Café可以先喝咖啡等候｜MapCode: 232 495 248*56附近</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>12:30</span></div><div class="tl-card hi2"><div class="tl-main">🍽️ 午餐</div><div class="tl-note">見下方選項</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>14:00</span></div><div class="tl-card"><div class="tl-main">🚗 返回那霸</div><div class="tl-note"></div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>15:00</span></div><div class="tl-card"><div class="tl-main">🛍️ 國際通掃伴手禮</div><div class="tl-note">黑糖雷神・琉球酥餅Ryukyu Mad・雪鹽法蘭酥・Royce鹽巧克力洋芋片・雪鹽金楚糕</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>18:00</span></div><div class="tl-card"><div class="tl-main">🍔 A&W漢堡晚餐</div><div class="tl-note">Root beer可續杯！沖繩最後豐盛一餐</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>19:30</span></div><div class="tl-card"><div class="tl-main">🎒 回飯店收行李</div><div class="tl-note">明天11:00退房</div></div></div>
+  </div>
+
+  <div class="opt-box">
+    <div class="opt-title">🍽️ 今日午餐選項</div>
+    <div class="opt-grid">
+      <div class="opt-item star">
+        <div class="opt-name">☕ Cave Café（洞窟咖啡）⭐</div>
+        <div class="opt-detail">玉泉洞對面・鐘乳石洞氛圍超好｜Gangala導覽等候時間去</div>
+      </div>
+      <div class="opt-item star">
+        <div class="opt-name">🐷 百年古家大家</div>
+        <div class="opt-detail">百年古民宅・阿古豬涮涮鍋｜被瀑布綠意包圍｜⚠️建議預約</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-name">🐟 系滿漁市場</div>
+        <div class="opt-detail">南部新鮮海鮮｜龍蝦・海鮮丼｜玉泉洞附近順路</div>
+      </div>
+      <div class="opt-item">
+        <div class="opt-name">🍔 A&W（國際通附近）</div>
+        <div class="opt-detail">沖繩限定！Root beer可續杯</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="food-sec">
+    <div class="food-sec-t">🛍️ 伴手禮清單</div>
+    <div class="food-grid">
+      <div class="food-item b"><div class="food-name">🍬 黑糖雷神</div><div class="food-desc">沖繩限定黑糖口味雷神巧克力，必買！</div></div>
+      <div class="food-item b"><div class="food-name">🥐 琉球酥餅 Ryukyu Mad</div><div class="food-desc">國際通購買，酥脆奶香濃郁</div></div>
+      <div class="food-item b"><div class="food-name">🧂 雪鹽法蘭酥</div><div class="food-desc">機場、國際通都有，鹹甜超好吃</div></div>
+      <div class="food-item b"><div class="food-name">🍫 Royce鹽巧克力洋芋片</div><div class="food-desc">機場、永旺購買｜北海道名物</div></div>
+      <div class="food-item b"><div class="food-name">🧀 フェルムラ・テール美瑛</div><div class="food-desc">機場內！⚠️自己也要買一盒！奶油起司餅</div></div>
+      <div class="food-item b"><div class="food-name">🧂 雪鹽金楚糕</div><div class="food-desc">各地都有，鹹甜交織，送禮超受歡迎</div></div>
+    </div>
+  </div>
+</div>
+<div class="stripe"></div>
+
+<!-- DAY 5 -->
+<div class="day-hdr">
+  <div class="day-hdr-bg" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1200&q=80')"></div>
+  <div class="day-hdr-ov"></div>
+  <div class="day-hdr-c">
+    <div class="day-num">05</div>
+    <div class="day-name">回台灣・再見沖繩</div>
+    <div class="day-date">2026.06.20（六）</div>
+  </div>
+</div>
+<div class="body">
+  <div class="tl">
+    <div class="tl-row"><div class="tl-t"><span>09:00</span></div><div class="tl-card"><div class="tl-main">🍳 早餐＋收拾行李</div><div class="tl-note">確認所有東西打包完畢</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>11:00</span></div><div class="tl-card hi2"><div class="tl-main">🏨 退房 Almont Hotel</div><div class="tl-note">電話: 098-869-5500</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>11:30</span></div><div class="tl-card"><div class="tl-main">🚗 前往那霸機場</div><div class="tl-note">車程約10分鐘</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>11:45</span></div><div class="tl-card hi2"><div class="tl-main">🧀 フェルムラ・テール美瑛</div><div class="tl-note">⚠️ 機場管制區內！自己也買一盒！奶油起司餅超好吃</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>12:30</span></div><div class="tl-card"><div class="tl-main">🚗 還車 Budget那霸機場</div><div class="tl-note">FD231班次接駁｜⚠️還車免加油已含！</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>13:30</span></div><div class="tl-card"><div class="tl-main">辦理登機＋過安檢</div><div class="tl-note">確認護照、行李重量</div></div></div>
+    <div class="tl-row"><div class="tl-t"><span>16:55</span></div><div class="tl-card hi"><div class="tl-main">✈ FD231 飛回台北</div><div class="tl-note">OKA → TPE｜17:30抵達桃園機場</div></div></div>
+  </div>
+</div>
+<div class="stripe"></div>
+
+<!-- NAV -->
+<div style="padding:28px 28px 8px">
+  <div class="sec-title" style="font-size:1.5rem">🗺️ 景點導航速查</div>
+  <div class="nav-box">
+    <div class="nav-hdr"><span>景點</span><span>MapCode</span><span>停車</span><span>高速出口</span></div>
+    <div class="nav-row"><span class="nav-name">波上宮</span><span class="nav-code">33 185 022*00</span><span class="nav-p">免費20台</span><span class="nav-p">那霸市區</span></div>
+    <div class="nav-row"><span class="nav-name">古宇利心形礁石</span><span class="nav-code">485 692 746*51</span><span class="nav-p">島上免費</span><span class="nav-p">許田IC→屋我地</span></div>
+    <div class="nav-row"><span class="nav-name">長濱海灘（私房）</span><span class="nav-code">485 632 327*44</span><span class="nav-p">路邊免費</span><span class="nav-p">古宇利大橋前</span></div>
+    <div class="nav-row"><span class="nav-name">美麗海水族館</span><span class="nav-code">553 075 797*74</span><span class="nav-p">P6免費推薦</span><span class="nav-p">許田IC→約30分</span></div>
+    <div class="nav-row"><span class="nav-name">玉泉洞</span><span class="nav-code">232 495 248*56</span><span class="nav-p">免費</span><span class="nav-p">南風原南IC</span></div>
+    <div class="nav-row"><span class="nav-name">Gangala之谷</span><span class="nav-code">232 495 248*56</span><span class="nav-p">免費</span><span class="nav-p">玉泉洞旁</span></div>
+    <div class="nav-row"><span class="nav-name">PARCO CITY</span><span class="nav-code">33 308 838*85</span><span class="nav-p">免費3,800個</span><span class="nav-p">那霸IC→15分</span></div>
+    <div class="nav-row"><span class="nav-name">美國村</span><span class="nav-code">33 525 440*74</span><span class="nav-p">Depot Island停車</span><span class="nav-p">北谷IC→5分</span></div>
+    <div class="nav-row"><span class="nav-name">港川外人住宅（香水店）</span><span class="nav-code">33 309 173*41</span><span class="nav-p">路邊免費</span><span class="nav-p">那霸市區</span></div>
+    <div class="nav-row"><span class="nav-name">泊港魚市場</span><span class="nav-code">33 216 086</span><span class="nav-p">周邊付費</span><span class="nav-p">那霸市區</span></div>
+  </div>
+
+  <!-- INSURANCE -->
+  <div class="sec-title" style="font-size:1.5rem;margin-top:24px">🛡️ 保險配置</div>
+  <div class="ins-card ins-c1">
+    <div class="ins-name">華南國外旅平險 基礎型 NT$778/人</div>
+    <div class="ins-tags"><span class="ins-tag">班機延誤 6,000元</span><span class="ins-tag">行李延誤 6,000元</span><span class="ins-tag">行李損失 6,000元</span><span class="ins-tag">意外身故失能</span></div>
+    <div class="ins-warn">⚡ 出發前台灣投保，2人各自投保</div>
+  </div>
+  <div class="ins-card ins-c2">
+    <div class="ins-name">東京海上日動 TOKIO OMOTENASHI ¥2,300/人</div>
+    <div class="ins-tags"><span class="ins-tag">醫療最高1,000萬日圓</span><span class="ins-tag">含法定傳染病</span><span class="ins-tag">免墊付直接付醫院</span></div>
+    <div class="ins-warn">⚡ 6/16晚入住後連飯店WiFi立即投保！隔天6/17生效｜官網: tokiomarinenichido.jp</div>
+  </div>
+  <div class="ins-card ins-c3">
+    <div class="ins-name">Budget SP方案（已含在租車費）</div>
+    <div class="ins-tags"><span class="ins-tag">NOC自負額→0</span><span class="ins-tag">輪胎損壞</span><span class="ins-tag">車內裝備</span><span class="ins-tag">還車免加油</span></div>
+    <div class="ins-warn">⚡ 事故必報警110！否則保險全部失效</div>
+  </div>
+
+  <!-- EMERGENCY -->
+  <div class="sec-title" style="font-size:1.5rem;margin-top:24px">📞 緊急聯絡</div>
+  <div class="emg-grid">
+    <div class="emg"><div class="emg-l">日本報警</div><div class="emg-n">警察</div><div class="emg-p">110</div></div>
+    <div class="emg"><div class="emg-l">日本救護/火災</div><div class="emg-n">消防救護</div><div class="emg-p">119</div></div>
+    <div class="emg b"><div class="emg-l">Budget那霸機場</div><div class="emg-n">租車事故通報</div><div class="emg-p">050-1722-1079</div></div>
+    <div class="emg b"><div class="emg-l">Almont Hotel</div><div class="emg-n">那霸飯店</div><div class="emg-p">098-869-5500</div></div>
+    <div class="emg b"><div class="emg-l">THE FLAVOR DESIGN</div><div class="emg-n">香水店（需預約）</div><div class="emg-p">098-917-1465</div></div>
+    <div class="emg b"><div class="emg-l">台灣駐大阪辦事處</div><div class="emg-n">護照遺失緊急</div><div class="emg-p" style="font-size:.75rem">+81-6-6443-8481</div></div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="sec-title" style="font-size:1.5rem;margin-top:24px">✅ 出發前確認</div>
+  <div class="cl-grid">
+    <div class="cl-item"><div class="cl-box"></div>華南旅平險（2人各投保）</div>
+    <div class="cl-item"><div class="cl-box"></div>駕照日文譯本（監理站辦）</div>
+    <div class="cl-item"><div class="cl-box"></div>台灣駕照＋護照正本</div>
+    <div class="cl-item"><div class="cl-box"></div>現金日幣備好（燒肉只收現金）</div>
+    <div class="cl-item"><div class="cl-box"></div>FLAVOR DESIGN香水預約完成</div>
+    <div class="cl-item"><div class="cl-box"></div>Gangala之谷導覽預約完成</div>
+    <div class="cl-item"><div class="cl-box"></div>燒肉本部牧場預約（如選）</div>
+    <div class="cl-item"><div class="cl-box"></div>設提醒：落地後保東京海上日動</div>
+    <div class="cl-item"><div class="cl-box"></div>Klook預購美麗海水族館門票</div>
+    <div class="cl-item"><div class="cl-box"></div>手機車用支架充電完畢</div>
+  </div>
+</div>
+<div class="stripe"></div>
+
+<!-- PACKING -->
+<div style="padding:28px 28px 8px">
+  <div class="sec-title" style="font-size:1.5rem">🧳 行李清單</div>
+
+  <div class="pack-sec">
+    <div class="pack-cat">🔴 證件文件（最重要！）</div>
+    <div class="cl-grid" style="margin-top:8px">
+      <div class="cl-item"><div class="cl-box"></div>護照正本（有效期6個月以上）</div>
+      <div class="cl-item"><div class="cl-box"></div>台灣駕照正本</div>
+      <div class="cl-item"><div class="cl-box"></div>駕照日文譯本</div>
+      <div class="cl-item"><div class="cl-box"></div>租車確認信（Budget）</div>
+      <div class="cl-item"><div class="cl-box"></div>飯店訂房確認信</div>
+      <div class="cl-item"><div class="cl-box"></div>航班機票確認信</div>
+      <div class="cl-item"><div class="cl-box"></div>信用卡（租車預授權用）</div>
+      <div class="cl-item"><div class="cl-box"></div>現金日幣（燒肉、香水等現金店）</div>
+    </div>
+  </div>
+
+  <div class="pack-sec">
+    <div class="pack-cat y">☀️ 沖繩氣候必備（6月高溫高濕）</div>
+    <div class="cl-grid" style="margin-top:8px">
+      <div class="cl-item"><div class="cl-box"></div>防曬乳 SPF50+</div>
+      <div class="cl-item"><div class="cl-box"></div>防曬噴霧（補擦用）</div>
+      <div class="cl-item"><div class="cl-box"></div>太陽眼鏡</div>
+      <div class="cl-item"><div class="cl-box"></div>帽子（遮陽必備）</div>
+      <div class="cl-item"><div class="cl-box"></div>輕薄雨衣或折疊傘</div>
+      <div class="cl-item"><div class="cl-box"></div>涼感衣（吸濕排汗）</div>
+      <div class="cl-item"><div class="cl-box"></div>拖鞋（海邊用）</div>
+      <div class="cl-item"><div class="cl-box"></div>涼感毛巾</div>
+      <div class="cl-item"><div class="cl-box"></div>隨身小風扇</div>
+      <div class="cl-item"><div class="cl-box"></div>保濕噴霧</div>
+      <div class="cl-item"><div class="cl-box"></div>防蚊液</div>
+      <div class="cl-item"><div class="cl-box"></div>防水袋（海邊備用）</div>
+    </div>
+  </div>
+
+  <div class="pack-sec">
+    <div class="pack-cat g">👗 衣物</div>
+    <div class="cl-grid" style="margin-top:8px">
+      <div class="cl-item"><div class="cl-box"></div>內衣（5套）</div>
+      <div class="cl-item"><div class="cl-box"></div>內褲（5套）</div>
+      <div class="cl-item"><div class="cl-box"></div>上衣（5套）</div>
+      <div class="cl-item"><div class="cl-box"></div>下身（褲/裙 3套）</div>
+      <div class="cl-item"><div class="cl-box"></div>泳衣（海邊備用）</div>
+      <div class="cl-item"><div class="cl-box"></div>睡衣</div>
+      <div class="cl-item"><div class="cl-box"></div>好走的鞋子（逛街用）</div>
+      <div class="cl-item"><div class="cl-box"></div>涼鞋/拖鞋（海邊）</div>
+      <div class="cl-item"><div class="cl-box"></div>薄外套（冷氣很強）</div>
+      <div class="cl-item"><div class="cl-box"></div>備用口罩</div>
+    </div>
+  </div>
+
+  <div class="pack-sec">
+    <div class="pack-cat b">📱 電子設備</div>
+    <div class="cl-grid" style="margin-top:8px">
+      <div class="cl-item"><div class="cl-box"></div>手機充電線</div>
+      <div class="cl-item"><div class="cl-box"></div>行動電源（充飽）</div>
+      <div class="cl-item"><div class="cl-box"></div>旅行插頭（日本兩扁腳）</div>
+      <div class="cl-item"><div class="cl-box"></div>相機＋記憶卡</div>
+      <div class="cl-item"><div class="cl-box"></div>手機車用支架（導航用）</div>
+      <div class="cl-item"><div class="cl-box"></div>車用充電器</div>
+      <div class="cl-item"><div class="cl-box"></div>SIM卡或WiFi分享器</div>
+      <div class="cl-item"><div class="cl-box"></div>耳機</div>
+    </div>
+  </div>
+
+  <div class="pack-sec">
+    <div class="pack-cat">🧴 盥洗＆藥品</div>
+    <div class="cl-grid" style="margin-top:8px">
+      <div class="cl-item"><div class="cl-box"></div>牙刷牙膏</div>
+      <div class="cl-item"><div class="cl-box"></div>洗髮精沐浴乳</div>
+      <div class="cl-item"><div class="cl-box"></div>保濕乳液</div>
+      <div class="cl-item"><div class="cl-box"></div>護唇膏</div>
+      <div class="cl-item"><div class="cl-box"></div>腸胃藥</div>
+      <div class="cl-item"><div class="cl-box"></div>頭痛藥</div>
+      <div class="cl-item"><div class="cl-box"></div>暈車藥（開車備用）</div>
+      <div class="cl-item"><div class="cl-box"></div>感冒藥備用</div>
+      <div class="cl-item"><div class="cl-box"></div>OK繃</div>
+      <div class="cl-item"><div class="cl-box"></div>濕紙巾</div>
+    </div>
+  </div>
+
+  <div class="pack-sec">
+    <div class="pack-cat g">🚗 自駕車上常備</div>
+    <div class="cl-grid" style="margin-top:8px">
+      <div class="cl-item"><div class="cl-box"></div>Google Maps（離線地圖下載）</div>
+      <div class="cl-item"><div class="cl-box"></div>MapCode清單（本手冊）</div>
+      <div class="cl-item"><div class="cl-box"></div>現金備用</div>
+      <div class="cl-item"><div class="cl-box"></div>礦泉水補給</div>
+      <div class="cl-item"><div class="cl-box"></div>零食（車上備用）</div>
+      <div class="cl-item"><div class="cl-box"></div>垃圾袋</div>
+      <div class="cl-item"><div class="cl-box"></div>濕紙巾（車內）</div>
+      <div class="cl-item"><div class="cl-box"></div>暈車藥（副駕備用）</div>
+    </div>
+  </div>
+</div>
+
+<!-- LAST PAGE -->
+<div class="stripe"></div>
+<div class="last">
+  <div class="last-bg"></div>
+  <div class="last-ov"></div>
+  <div class="last-c">
+    <div class="last-t">🌺 旅途平安 🌺</div>
+    <div class="last-s">生日快樂！玩得開心！</div>
+    <div class="last-b">Su Rueiyuan ✦ Okinawa 2026 ✦ 5 Days</div>
+  </div>
+</div>
+
+</body>
+</html>
